@@ -25,3 +25,6 @@ def random_sentence():
         else:
             sentence.append(token)
     return " ".join(sentence) + "."
+
+for _ in range(5):
+    print(random_sentence())

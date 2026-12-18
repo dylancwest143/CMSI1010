@@ -1,8 +1,7 @@
 import random
+from haversine import haversine
 from geography import countries
 
-country_names = ["colombia", "barbados", "vanuatu", "eswatini", "bhutan", "iceland"]
-current_country_name = random.choice(country_names)
 
 def random_country_name():
     # Select a random country name from the key in the countries dictionary we imported.
@@ -17,6 +16,10 @@ def random_hint(country):
             hint = "in " + country["region"]
         case "landmark":
             hint = "where you can find " + random.choice(country["landmarks"])
+        case "distance":
+            los_angeles = (34.0522, -118.2437)
+            from_LA = haversine(los_angeles, country["coordinates"], unit="km")
+            hint = "approximately " + str(from_LA) + " km from Los Angeles"
     return "Carmen is in a country " + hint
 
 current_country_name = random_country_name()

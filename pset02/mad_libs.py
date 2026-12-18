@@ -41,21 +41,3 @@
 #
 #   2. The possible "yes" answers should be stored in a set.
 # ----------------------------------------------------------------------
-import random
-templates = [
-    {
-        "text": "The :color :animal :action over the :adjective :plant.",
-        "author": "Anonymous"   
-    },
-    {
-        "text": "The :adjective :animal :action over the :adjective :plant.",
-        "author": "Anonymous"
-    },
-    {
-        "text": "The :adjective :animal :action over the :adjective :plant.",
-        "author": "Anonymous"
-    }
-]
-
-current_template = random.choice(templates)
-print(current_template)
