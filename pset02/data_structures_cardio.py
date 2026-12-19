@@ -28,7 +28,12 @@ def third_element(t):
     raise an IndexError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(t, tuple):
+        raise TypeError("Input must be a tuple")
+    if not len(t) >= 3:
+        raise IndexError("tuple must have at least three elements")
+    else:
+        return t[2]
 
 
 def reverse_pair(t):
@@ -39,8 +44,12 @@ def reverse_pair(t):
     ValueError.
     """
     # replace the pass statement with your code
-    pass
-
+    if not isinstance(t, tuple):
+        raise TypeError("Input must be a tuple")
+    elif len(t) != 2:
+        raise ValueError("Tuple must have exactly two elements")
+    else:
+        return (t[1], t[0])
 
 def middle_element_of_list(a):
     """
@@ -51,7 +60,13 @@ def middle_element_of_list(a):
     TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, list):
+        raise TypeError("Input must be a list")
+    elif len(a) == 0:
+        raise IndexError("List must have at least one element")
+    else:
+        middle_index = len(a) // 2
+        return a[middle_index - 1] if len(a) % 2 == 0 else a[middle_index]
 
 
 def unique_elements(a):
@@ -60,7 +75,9 @@ def unique_elements(a):
     If a is not a list, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, list):
+        raise TypeError("Input must be a list")
+    return set(a)
 
 
 def contains_duplicates(a):
@@ -69,7 +86,9 @@ def contains_duplicates(a):
     and False otherwise. If a is not a list, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, list):
+        raise TypeError("Input must be a list")
+    return len(a) != len(set(a))
 
 
 def is_superset(a, b):
@@ -78,7 +97,9 @@ def is_superset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, set) or not isinstance(b, set):
+        raise TypeError("Inputs must be sets")
+    return a.issuperset(b)
 
 
 def is_subset(a, b):
@@ -87,7 +108,9 @@ def is_subset(a, b):
     If either a or b is not a set, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, set) or not isinstance(b, set):
+        raise TypeError("Inputs must be sets")
+    return a.issubset(b)
 
 
 def is_disjoint(a, b):
@@ -96,7 +119,9 @@ def is_disjoint(a, b):
     and False otherwise. If either a or b is not a set, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(a, set) or not isinstance(b, set):
+        raise TypeError("Inputs must be sets")
+    return a.isdisjoint(b)
 
 
 def most_frequent_value_or_values(d):
@@ -108,8 +133,13 @@ def most_frequent_value_or_values(d):
     dictionary, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
-
+    if not isinstance(d, dict):
+        raise TypeError("Input must be a dictionary")
+    if len(d) == 0:
+        return set()
+    max_frequency = max(d.values(), key=lambda x: list(d.values()).count(x))
+    s = {value for value in d.values() if list(d.values()).count(value) == list(d.values()).count(max_frequency)}
+    return s
 
 def key_is_in_both_dictionaries(d1, d2, key):
     """
@@ -118,7 +148,9 @@ def key_is_in_both_dictionaries(d1, d2, key):
     raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(d1, dict) or not isinstance(d2, dict):
+        raise TypeError("Inputs must be dictionaries")
+    return key in d1 and key in d2
 
 
 def word_frequencies(s):
@@ -133,7 +165,13 @@ def word_frequencies(s):
     If s is not a string, raise a TypeError.
     """
     # replace the pass statement with your code
-    pass
+    if not isinstance(s, str):
+        raise TypeError("Input must be a string")
+    words = s.split()
+    frequency = {}
+    for word in words:
+        frequency[word] = frequency.get(word, 0) + 1
+    return frequency
 
 
 def _assert_raises(exception_type, func, *args):
@@ -208,10 +246,9 @@ def test_is_disjoint():
 
 
 def test_most_frequent_value_or_values():
-    assert most_frequent_value_or_values({'a': 1, 'b': 2, 'c': 1}) == {1}
-    assert most_frequent_value_or_values({'a': 1, 'b': 2, 'c': 2}) == {2}
-    assert most_frequent_value_or_values(
-        {'a': 1, 'b': 1, 'c': 2, 'd': 2}) == {1, 2}
+    assert(most_frequent_value_or_values({'a': 1, 'b': 2, 'c': 1})) == {1}
+    assert(most_frequent_value_or_values({'a': 1, 'b': 2, 'c': 2})) == {2}
+    assert(most_frequent_value_or_values({'a': 1, 'b': 1, 'c': 2, 'd': 2})) == {1, 2}
     assert most_frequent_value_or_values({}) == set()
     _assert_raises(TypeError, most_frequent_value_or_values, "not a dict")
 

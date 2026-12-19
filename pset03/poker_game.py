@@ -41,3 +41,21 @@
 #
 # Enter the number of players(2-10): bye
 # ----------------------------------------------------------------------
+while True:
+    num_players = input("Enter the number of players(2-10): ").strip().lower()
+    if num_players in ["bye", "exit"]:
+        break
+    try:
+        num_players = int(num_players)
+        if num_players < 2 or num_players > 10:
+            print("Error: Number of players must be between 2 and 10.")
+            continue
+    except ValueError:
+        print("Error: Please enter a valid integer.")
+        continue
+
+    hands = deal(num_players, 5)
+    for hand in hands:
+        classification = poker_classification(hand)
+        hand_str = ' '.join(str(card) for card in hand)
+        print(f"{hand_str} is a {classification}")

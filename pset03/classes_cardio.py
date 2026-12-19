@@ -24,6 +24,19 @@ import math
 # in a form you can infer from the unit tests below.
 
 # ...
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+    def __str__(self):
+        return f"Rectangle({self.width} x {self.height})"
 
 # Write a class called Circle, with an attribute radius,
 # and methods to calculate the area and circumference.
@@ -31,7 +44,18 @@ import math
 # below.
 
 # ...
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
 
+    def area(self):
+        return math.pi * self.radius ** 2
+
+    def circumference(self):
+        return 2 * math.pi * self.radius
+
+    def __str__(self):
+        return f"Circle(radius={self.radius})"
 
 # Write a class called Song, with attributes title, artist, and
 # duration. The duration should be in seconds. The class should
@@ -40,6 +64,17 @@ import math
 # prints a message inferrable from the unit tests below.
 
 # ...
+class Song:
+    def __init__(self, title, artist, duration):
+        self.title = title
+        self.artist = artist
+        self.duration = duration
+
+    def __str__(self):
+        return f"{self.title} by {self.artist} ({self.duration}s)"
+
+    def play(self):
+        print(f"Playing {self.title} by {self.artist} ({self.duration}s)")
 
 
 # Write a class called Playlist, which contains a list of Song
@@ -49,7 +84,21 @@ import math
 # (duration)s" and separated by a pipe character (|). If the playlist
 # is empty, the __str__ method should return "Playlist is empty."
 
-# ...
+class Playlist:
+    def __init__(self):
+        self.songs = []
+
+    def add_song(self, song):
+        self.songs.append(song)
+
+    def play_all(self):
+        for song in self.songs:
+            song.play()
+
+    def __str__(self):
+        if not self.songs:
+            return "Playlist is empty."
+        return "|".join(str(song) for song in self.songs)
 
 # Keep the following tests in your file. Use them as you do the work
 # in this assignment. (And remember to remove this comment before

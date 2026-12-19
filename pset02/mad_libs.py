@@ -41,3 +41,9 @@
 #
 #   2. The possible "yes" answers should be stored in a set.
 # ----------------------------------------------------------------------
+
+list = {}
+template1 = The :color :animal :action over the :adjective :plant.
+template2 = The :breed dog :preference :food: at :time on :day of the week.
+template3 = The :age :gender likes to engage in :hobby :frequency.
+template4 = The 

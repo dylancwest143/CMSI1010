@@ -40,7 +40,18 @@ def deal(number_of_hands, cards_per_hand):
     # You must validate the input parameters according to the test
     # cases that you will find in cards_test.py. Make sure to remove
     # this comment and the pass statement below before submitting.
-    pass
+    list = []
+    if not isinstance(number_of_hands, int) or not isinstance(cards_per_hand, int):
+        raise TypeError("number_of_hands and cards_per_hand must be integers")
+    if number_of_hands < 1 or cards_per_hand < 1:
+        raise ValueError("number_of_hands and cards_per_hand must be positive integers")
+    if number_of_hands * cards_per_hand > 52:
+        raise ValueError("not enough cards in the deck to deal the requested hands")
+    deck = shuffled_deck()
+    for i in range(number_of_hands):
+        hand = set(deck[i * cards_per_hand:(i + 1) * cards_per_hand])
+        list.append(hand)
+    return list
 
 
 def poker_classification(hand):
@@ -55,4 +66,9 @@ def poker_classification(hand):
     #
     # Make sure to remove this comment and the pass statement below
     # before submitting.
-    pass
+    if not isinstance(hand, set):
+        raise TypeError("hand must be a set")
+    if len(hand) != 5:
+        raise ValueError("hand must contain exactly 5 cards")
+
+deal("two", 5)
