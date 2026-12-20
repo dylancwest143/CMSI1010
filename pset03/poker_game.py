@@ -41,6 +41,8 @@
 #
 # Enter the number of players(2-10): bye
 # ----------------------------------------------------------------------
+from cards import card
+from cards import deal, poker_classification
 while True:
     num_players = input("Enter the number of players(2-10): ").strip().lower()
     if num_players in ["bye", "exit"]:

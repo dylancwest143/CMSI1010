@@ -41,10 +41,14 @@ def deal(number_of_hands, cards_per_hand):
     # cases that you will find in cards_test.py. Make sure to remove
     # this comment and the pass statement below before submitting.
     list = []
-    if not isinstance(number_of_hands, int) or not isinstance(cards_per_hand, int):
-        raise TypeError("number_of_hands and cards_per_hand must be integers")
+    if not isinstance(number_of_hands, int):
+        raise TypeError("Illegal number of hands")
+    if not isinstance(cards_per_hand, int):
+        raise TypeError("Illegal cards per hand")
+    if not isinstance(cards_per_hand, int):
+        raise TypeError("Illegal cards per hand")
     if number_of_hands < 1 or cards_per_hand < 1:
-        raise ValueError("number_of_hands and cards_per_hand must be positive integers")
+        raise ValueError("Illegal cards per hand")
     if number_of_hands * cards_per_hand > 52:
         raise ValueError("not enough cards in the deck to deal the requested hands")
     deck = shuffled_deck()
@@ -70,5 +74,32 @@ def poker_classification(hand):
         raise TypeError("hand must be a set")
     if len(hand) != 5:
         raise ValueError("hand must contain exactly 5 cards")
+    cards = list(hand)
+    ranks = sorted([card.rank for card in cards])
+    suits = [card.suit for card in cards]
+    is_flush = len(set(suits)) == 1
+    is_straight = ranks == list(range(ranks[0], ranks[0] + 5))
+    rank_counts = {rank: ranks.count(rank) for rank in set(ranks)}
+    counts = sorted(rank_counts.values(), reverse=True)
 
-deal("two", 5)
+    if is_straight and is_flush:
+        if ranks == [1, 10, 11, 12, 13]:
+            return "Royal Flush"
+        else:
+            return "Straight Flush"
+    elif counts[0] == 4:
+        return "Four of a Kind"
+    elif counts[0] == 3 and counts[1] == 2:
+        return "Full House"
+    elif is_flush:
+        return "Flush"
+    elif is_straight:
+        return "Straight"
+    elif counts[0] == 3:
+        return "Three of a Kind"
+    elif counts[0] == 2 and counts[1] == 2:
+        return "Two Pair"
+    elif counts[0] == 2:
+        return "One Pair"
+    else:
+        return "High Card"

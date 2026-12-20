@@ -42,8 +42,45 @@
 #   2. The possible "yes" answers should be stored in a set.
 # ----------------------------------------------------------------------
 
-list = {}
-template1 = The :color :animal :action over the :adjective :plant.
-template2 = The :breed dog :preference :food: at :time on :day of the week.
-template3 = The :age :gender likes to engage in :hobby :frequency.
-template4 = The 
+import random
+
+
+templates = [
+    {"text": "The :color :animal :action over the :adjective :plant.", "author": "Dylan"},
+    {"text": "The :breed dog :preference :food: at :time on :day of the week.", "author": "Dylan"},
+    {"text": "The :age :gender likes to do :hobby :frequency.", "author": "Dylan"},
+    {"text": "The :adjective :noun :verb :adverb.", "author": "Dylan"},
+    {"text": "The :year student studies :major at :college", "author": "Dylan"},
+    {"text": "The :relativename does a :scaleofgood job of being a :relationship.", "author": "Dylan"},
+    {"text": "The oomf :name always speaks :levelofpositivity about :genre of :typeofmedia.", "author": "Dylan"},
+    {"text": "The :socialmediaplatform has a :adjective :creatorname who I :verb :adverb.", "author": "Dylan"},
+    {"text": "The :streamingplatform has a :movie/show that is :adjective and :adjective.", "author": "Dylan"},
+    {"text": "The :sport has the :teamname from :area that is :adjective and :adjective.", "author": "Dylan"},
+]
+
+template = random.choice(templates)
+for key in template["text"].split():
+    if key.startswith(":"):
+        user_input = input(f"Please enter a {key[1:]}: ")
+        while len(user_input) < 1 or len(user_input) > 30:
+            user_input = input(f"Please enter a {key[1:]} (1-30 characters): ")
+        template["text"] = template["text"].replace(key, user_input, 1)
+print(template["text"])
+print(f"\nTemplate by: {template['author']}\n")
+print("Do you want to play again?")
+answer = input().lower()
+yes_answers = {"yes", "sí", "oui", "y", "yeah", "yep", "sure", "ok", "okay"}
+while answer in yes_answers:
+    template = random.choice(templates)
+    for key in template["text"].split():
+        if key.startswith(":"):
+            user_input = input(f"Please enter a {key[1:]}: ")
+            while len(user_input) < 1 or len(user_input) > 30:
+                user_input = input(f"Please enter a {key[1:]} (1-30 characters): ")
+            template["text"] = template["text"].replace(key, user_input, 1)
+    print(template["text"])
+    print(f"\nTemplate by: {template['author']}\n")
+    print("Do you want to play again?")
+    answer = input().lower()
+print("Thanks for playing!")
+

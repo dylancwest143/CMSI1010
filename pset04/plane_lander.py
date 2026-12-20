@@ -1,29 +1,10 @@
 """Your task for this assignment is to (1) enhance the interaction by adding some additional features (and possibly some more realism), and (2) get creative with the artwork. Things you can do include:
 
-Adding a background image
-Adding a runway
-Build a better plane polygon
-Making the plane a sprite
-Instead of a plane, use a bird, butterfly, or I dunno, a Mario Kart glider
 Adding a fuel gauge
-Adding a speedometer
-Adding a score that increases with each successful landing and decreases with each crash
-Adding a timer (e.g., the plane must land within a certain duration or else)
-Supporting touch-and-go landings
-Making the trees prettier
-Adding clouds
-Smoothing the animation of the plane’s rotation
-Displaying instructions by rendering text on the screen
-Adding a sound effect when the plane lands
-Adding a sound effect when the plane crashes
-Adding a sound effect when the plane takes off
-Allowing the plane to go much faster
-Allowing the plane to accelerate and decelerate while flying (choose your own keyboard controls for these operations)
-Allowing the plane to take off before it reaches its maximum speed and accelerate while rising
-Have a runway appear and disappear so that the plane can only land on the runway (and crashes if it misses)
-Restyle the landing so you have to take off and land on an aircraft carrier (do some research to see how this differs from conventional aircraft)"""
 
-"""A animation of a plane landing, controlled by the user.
+"""
+"""
+A animation of a plane landing, controlled by the user.
 
 The plane begins in a flying state. The user presses the down arrow key to
 start descending. When the plane is close to the ground, the user must
@@ -51,6 +32,7 @@ GROUND_LEVEL = HEIGHT - (GRASS_HEIGHT // 2)
 TREE_SPACING = 173
 MAX_PLANE_SPEED = 23
 CRUISING_ALTITUDE = 50
+FUEL = 100
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -117,42 +99,69 @@ class Plane:
     # "crashed"    : the plane has crashed and is no longer moving.
 
     def move(self):
-        if self.state != "stopped":
-            self.x += self.speed % TREE_SPACING
-        if self.state == "flying":
-            pass
-        elif self.state == "descending":
-            self.y += self.speed * 0.1
-            if self.y >= GROUND_LEVEL:
-                self.state = "crashed"
-                self.color = (255, 0, 0)  # red for crashed
-                self.speed = 0
+        global FUEL
+        if self.state == "crashed":
+            return
+        if FUEL > 0:
+            if self.state != "stopped":
+                self.x += self.speed % TREE_SPACING
+            if self.state == "flying":
+                pass
+            elif self.state == "descending":
+                self.y += self.speed * 0.1
+                if self.y >= GROUND_LEVEL:
+                    self.state = "crashed"
+                    self.color = (255, 0, 0)  # red for crashed
+                    self.speed = 0
+                    self.y = GROUND_LEVEL
+            elif self.state == "landing":
+                self.y += self.speed * 0.1
+                if self.y >= GROUND_LEVEL:
+                    self.state = "touching"
+                    self.y = GROUND_LEVEL
+            elif self.state == "touching":
+                pass
+            elif self.state == "down":
+                pass
+            elif self.state == "braking":
+                self.speed -= 0.1
+                if self.speed <= 0:
+                    self.speed = 0
+                    self.state = "stopped"
+            elif self.state == "starting":
                 self.y = GROUND_LEVEL
-        elif self.state == "landing":
-            self.y += self.speed * 0.1
-            if self.y >= GROUND_LEVEL:
-                self.state = "touching"
-                self.y = GROUND_LEVEL
-        elif self.state == "touching":
-            pass
-        elif self.state == "down":
-            pass
-        elif self.state == "braking":
-            self.speed -= 0.1
+                self.speed += 0.1
+                if self.speed >= MAX_PLANE_SPEED:
+                    self.speed = MAX_PLANE_SPEED
+            elif self.state == "rising":
+                self.y -= self.speed * 0.1
+                if self.y <= CRUISING_ALTITUDE:
+                    self.y = CRUISING_ALTITUDE
+                    self.state = "flying"
+                    self.rotation = 0
+            FUEL -= 0.05
+        else:
+            self.speed -= 0.05
+            if self.state != "stopped":
+                self.x += self.speed % TREE_SPACING
+            self.state = "descending"
+            self.rotation = -0.2
+            if self.state == "descending":
+                self.y += self.speed * 0.1
+                if self.y >= GROUND_LEVEL:
+                    self.state = "crashed"
+                    self.color = (255, 0, 0)  # red for crashed
+                    self.speed = 0
+                    self.y = GROUND_LEVEL
+            elif self.state == "landing":
+                self.y += self.speed * 0.1
+                if self.y >= GROUND_LEVEL:
+                    self.state = "touching"
+                    self.y = GROUND_LEVEL
             if self.speed <= 0:
                 self.speed = 0
                 self.state = "stopped"
-        elif self.state == "starting":
-            self.y = GROUND_LEVEL
-            self.speed += 0.1
-            if self.speed >= MAX_PLANE_SPEED:
-                self.speed = MAX_PLANE_SPEED
-        elif self.state == "rising":
-            self.y -= self.speed * 0.1
-            if self.y <= CRUISING_ALTITUDE:
-                self.y = CRUISING_ALTITUDE
-                self.state = "flying"
-                self.rotation = 0
+        
 
 
 plane = Plane(0, y=CRUISING_ALTITUDE)
@@ -161,6 +170,23 @@ plane = Plane(0, y=CRUISING_ALTITUDE)
 def draw_tree(x, y):
     pygame.draw.rect(screen, (139, 69, 19), (x-5, y-20, 10, 20))
     pygame.draw.polygon(screen, (0, 128, 0), [(x-30, y-20), (x+30, y-20), (x, y-100)])
+
+
+def draw_fuel_gauge():
+    fuel_percentage = FUEL / 100
+    gauge_width = 200
+    gauge_height = 20
+    gauge_x = WIDTH - gauge_width - 20
+    gauge_y = 20
+
+    # Draw the background of the fuel gauge
+    pygame.draw.rect(screen, (255, 0, 0), (gauge_x, gauge_y, gauge_width, gauge_height))
+    
+    # Draw the current fuel level
+    pygame.draw.rect(screen, (0, 255, 0), (gauge_x, gauge_y, int(gauge_width * fuel_percentage), gauge_height))
+    
+    # Draw the border of the fuel gauge
+    pygame.draw.rect(screen, (0, 0, 0), (gauge_x, gauge_y, gauge_width, gauge_height), 2)
 
 
 def draw_scene():
@@ -173,6 +199,7 @@ def draw_scene():
             x += TREE_SPACING
         plane.draw()
         plane.move()
+        draw_fuel_gauge()
     clock.tick(60)
     pygame.display.flip()
 
@@ -186,16 +213,20 @@ while True:
             if event.key == pygame.K_DOWN and plane.state == "flying":
                 plane.rotation = -0.2
                 plane.state = "descending"
-            elif event.key == pygame.K_UP and plane.state == "descending":
+            elif event.key == pygame.K_UP and plane.state == "descending" and FUEL>0:
                 plane.rotation = 0.2
                 if plane.y < GROUND_LEVEL - 100:
                     plane.state = "rising"
                 else:
                     plane.state = "landing"
+            elif event.key == pygame.K_UP and plane.state == "descending" and FUEL==0:
+                plane.rotation = 0.2
+                if plane.y >= GROUND_LEVEL - 100:
+                    plane.state = "landing"
             elif event.key == pygame.K_DOWN and plane.state == "touching":
                 plane.rotation = 0
                 plane.state = "down"
-            elif event.key == pygame.K_RETURN and plane.state == "down":
+            elif event.key == (pygame.K_RETURN or event.key == pygame.K_ENTER) and plane.state == "down":
                 plane.state = "braking"
             elif event.key == pygame.K_RIGHT and plane.state == "stopped":
                 plane.state = "starting"
